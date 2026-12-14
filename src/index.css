@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  *:focus-visible {
+    outline: 2px solid #ff2a5f;
+    outline-offset: 2px;
+  }
+}
+
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.studio-grid-glow {
+  background-image:
+    linear-gradient(to right, rgba(255, 42, 95, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 42, 95, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: studio-marquee 32s linear infinite;
+}
+
+@keyframes studio-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Simulate ungraded flat cinema LOG profile vs. punchy Rec.709 color grade */
+.grade-raw-log {
+  filter: contrast(0.68) saturate(0.42) brightness(1.14) sepia(0.06);
+}
+
+.grade-rec709 {
+  filter: contrast(1.08) saturate(1.12) brightness(0.98);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

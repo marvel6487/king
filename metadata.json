@@ -1,0 +1,6 @@
+{
+  "name": "KADENCE — Cinema, 3D Motion & Visual Design Studio",
+  "description": "Creative production studio specializing in cinema-grade video editing, raw footage archives, interactive 3D animations, and high-contrast graphic design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
